@@ -1,10 +1,11 @@
 <script>
 import FilterPanel from './components/FilterPanel.vue'
 import ItemList from './components/ItemList.vue'
+import TaskForm from './components/TaskForm.vue'
 import { allFilter, fetchTasks, filters, findScenario } from './data/tasks.js'
 
 export default {
-  components: { FilterPanel, ItemList },
+  components: { FilterPanel, ItemList, TaskForm },
   data() {
     return {
       items: [],
@@ -12,6 +13,7 @@ export default {
       currentFilter: allFilter,
       loading: true,
       error: '',
+      nextId: 1,
     }
   },
   computed: {
@@ -53,6 +55,17 @@ export default {
     },
     resetFilter() {
       this.changeFilter(allFilter)
+    },
+    addTask(task) {
+      this.items.unshift({ ...task, id: 'added-' + this.nextId })
+      this.nextId += 1
+
+      if (this.filterIsActive && this.currentFilter !== task.status) {
+        this.changeFilter(task.status)
+      }
+    },
+    removeTask(id) {
+      this.items = this.items.filter((item) => item.id !== id)
     },
   },
 }
@@ -98,8 +111,10 @@ export default {
             Показать все задачи
           </button>
         </div>
-        <ItemList v-else :items="visibleItems" />
+        <ItemList v-else :items="visibleItems" @remove-task="removeTask" />
       </section>
+
+      <TaskForm v-if="!loading && !error" @add-task="addTask" />
     </div>
   </main>
 </template>
