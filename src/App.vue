@@ -78,6 +78,8 @@ export default {
     </header>
 
     <div class="dashboard">
+      <TaskForm v-if="!loading && !error" @add-task="addTask" />
+
       <section class="panel task-panel" aria-labelledby="tasks-heading">
         <header class="panel-header">
           <h2 id="tasks-heading">Список задач</h2>
@@ -113,8 +115,6 @@ export default {
         </div>
         <ItemList v-else :items="visibleItems" @remove-task="removeTask" />
       </section>
-
-      <TaskForm v-if="!loading && !error" @add-task="addTask" />
     </div>
   </main>
 </template>
