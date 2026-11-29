@@ -1,6 +1,5 @@
-import itemsUrl from './items.json?url&no-inline'
-import filters from './filters.json'
-import uiStates from './ui_states.json'
+import filters from './filters.json' with { type: 'json' }
+import uiStates from './ui_states.json' with { type: 'json' }
 
 export const allFilter = 'all'
 export const statusTitles = Object.fromEntries(
@@ -19,8 +18,8 @@ export function findScenario(name) {
   return uiStates.find(({ state }) => state === name)
 }
 
-export async function fetchTasks() {
-  const response = await fetch(itemsUrl)
+export async function fetchTasks(url) {
+  const response = await fetch(url)
 
   if (!response.ok) {
     throw new Error('Сервер вернул HTTP ' + response.status + '.')
@@ -36,6 +35,7 @@ export async function fetchTasks() {
       ids.has(task.id) ||
       typeof task.title !== 'string' ||
       !task.title.trim() ||
+      typeof task.status !== 'string' ||
       !Object.hasOwn(statusTitles, task.status) ||
       !Number.isInteger(task.priority) ||
       !Object.hasOwn(priorityTitles, task.priority)

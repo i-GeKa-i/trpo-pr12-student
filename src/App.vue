@@ -2,6 +2,7 @@
 import FilterPanel from './components/FilterPanel.vue'
 import ItemList from './components/ItemList.vue'
 import TaskForm from './components/TaskForm.vue'
+import itemsUrl from './data/items.json?url&no-inline'
 import { allFilter, fetchTasks, filters, findScenario } from './data/tasks.js'
 
 export default {
@@ -43,7 +44,7 @@ export default {
       try {
         if (scenario?.state === 'error') throw new Error(scenario.message)
 
-        this.items = scenario?.state === 'empty' ? [] : await fetchTasks()
+        this.items = scenario?.state === 'empty' ? [] : await fetchTasks(itemsUrl)
       } catch (error) {
         this.error = error.message || 'Попробуйте загрузить данные ещё раз.'
       } finally {

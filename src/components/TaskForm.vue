@@ -38,7 +38,7 @@ export default {
 </script>
 
 <template>
-  <section class="panel form-panel" aria-labelledby="form-heading">
+  <section class="panel" aria-labelledby="form-heading">
     <h2 id="form-heading">Новая задача</h2>
     <form class="task-form" novalidate @submit.prevent="submitTask">
       <div class="form-field">
